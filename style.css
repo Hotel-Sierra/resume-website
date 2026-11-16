@@ -1,0 +1,229 @@
+/* ==========================================================
+   Harshilraj Sharman, Resume Website
+   Theme: aviation + venture building (navy, sky blue, amber)
+   ========================================================== */
+
+/* ---------- 1. Design tokens (CSS variables) ---------- */
+:root {
+  --navy: #0b1d3a;
+  --navy-light: #14305c;
+  --sky: #2f80ed;
+  --amber: #f5a623;
+  --bg: #ffffff;
+  --bg-alt: #f3f6fb;
+  --text: #1f2a3d;
+  --muted: #5b6b85;
+  --border: #e1e7f0;
+  --radius: 14px;
+  --shadow: 0 6px 20px rgba(11, 29, 58, 0.08);
+}
+
+/* ---------- 2. Reset & element selectors ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+h1, h2, h3 { font-family: 'Sora', sans-serif; line-height: 1.2; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ---------- 3. Layout helpers (class selectors) ---------- */
+.container { width: 90%; max-width: 1100px; margin: 0 auto; }
+
+section { padding: 80px 0; }
+section.alt { background: var(--bg-alt); }
+
+.section-title {
+  font-size: 2rem;
+  color: var(--navy);
+  margin-bottom: 36px;
+  position: relative;
+  padding-bottom: 14px;
+}
+.section-title::after {            /* amber underline accent */
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 60px; height: 4px;
+  background: var(--amber);
+  border-radius: 2px;
+}
+.section-title.light { color: #fff; }
+
+.lead { font-size: 1.1rem; max-width: 780px; margin-bottom: 16px; }
+
+/* ---------- 4. Navigation bar (ID + flexbox + sticky) ---------- */
+#navbar {
+  position: sticky;                /* stays at top while scrolling */
+  top: 0;
+  z-index: 100;
+  background: var(--navy);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+.nav-container {
+  width: 90%; max-width: 1100px; margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+}
+.logo {
+  font-family: 'Sora', sans-serif;
+  font-weight: 800; font-size: 1.5rem; color: #fff;
+}
+.logo span { color: var(--amber); }
+
+.nav-links { display: flex; gap: 26px; align-items: center; }
+.nav-links a {
+  color: #cfd9ea; font-size: 0.92rem; font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--amber); }
+.nav-links .nav-cta {
+  background: var(--amber); color: var(--navy);
+  padding: 8px 18px; border-radius: 999px; font-weight: 600;
+}
+.nav-links .nav-cta:hover { color: var(--navy); background: #ffbd4a; }
+
+/* ---------- 5. Hero (ID selector) ---------- */
+#home {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  color: #fff;
+  padding: 110px 0 70px;
+}
+.eyebrow {
+  text-transform: uppercase; letter-spacing: 3px;
+  font-size: 0.8rem; color: var(--amber); font-weight: 600;
+  margin-bottom: 14px;
+}
+#home h1 { font-size: 3.6rem; font-weight: 800; margin-bottom: 16px; }
+.highlight { color: var(--amber); }
+.tagline { font-size: 1.2rem; color: #cfd9ea; max-width: 620px; margin-bottom: 30px; }
+
+.hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-weight: 600; font-size: 0.95rem;
+  transition: transform 0.2s, background 0.2s;
+}
+.btn:hover { transform: translateY(-3px); }
+.btn-primary { background: var(--amber); color: var(--navy); }
+.btn-primary:hover { background: #ffbd4a; }
+.btn-outline { border: 2px solid #fff; color: #fff; }
+.btn-outline:hover { background: #fff; color: var(--navy); }
+
+/* Stats strip (flexbox) */
+.stats {
+  display: flex; flex-wrap: wrap; gap: 20px;
+  margin-top: 56px;
+}
+.stats li {
+  flex: 1 1 170px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: flex; flex-direction: column;
+}
+.stats strong { font-family: 'Sora', sans-serif; font-size: 1.7rem; color: var(--amber); }
+.stats span { font-size: 0.85rem; color: #cfd9ea; }
+
+/* ---------- 6. Cards & grids (CSS Grid) ---------- */
+.grid { display: grid; gap: 24px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(11, 29, 58, 0.14); }
+.card h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: 4px; }
+.card.small h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.card.small p { font-size: 0.93rem; color: var(--muted); }
+.meta { color: var(--sky); font-weight: 500; font-size: 0.9rem; margin-bottom: 12px; }
+
+.badge {
+  display: inline-block;
+  background: #e8f1fe; color: var(--sky);
+  font-size: 0.75rem; font-weight: 600;
+  padding: 4px 12px; border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+/* ---------- 7. Experience timeline (position: relative/absolute) ---------- */
+.timeline {
+  position: relative;
+  padding-left: 34px;
+  display: flex; flex-direction: column; gap: 26px;
+}
+.timeline::before {                /* vertical line */
+  content: "";
+  position: absolute;
+  left: 8px; top: 0; bottom: 0;
+  width: 3px; background: var(--border);
+}
+.timeline-item { position: relative; }
+.timeline-item::before {           /* dot on the line */
+  content: "";
+  position: absolute;
+  left: -34px; top: 32px;
+  width: 17px; height: 17px;
+  background: var(--amber);
+  border: 4px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--amber);
+}
+.timeline-item ul { list-style: disc; padding-left: 20px; }
+.timeline-item li { margin-bottom: 6px; font-size: 0.95rem; }
+
+/* ---------- 8. Skill tags ---------- */
+.tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.tags li {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--navy);
+  padding: 6px 14px; border-radius: 999px;
+  font-size: 0.85rem; font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+.tags li:hover { background: var(--navy); color: #fff; }
+
+/* ---------- 9. Contact + footer ---------- */
+#contact { background: var(--navy); color: #fff; text-align: center; }
+.contact-box p { margin-bottom: 26px; color: #cfd9ea; }
+.contact-box .section-title { display: inline-block; }
+.contact-box .section-title::after { left: 50%; transform: translateX(-50%); }
+.contact-box .hero-buttons { justify-content: center; }
+
+footer {
+  background: #07142a; color: #8fa1c0;
+  text-align: center; padding: 20px; font-size: 0.85rem;
+}
+
+/* ---------- 10. Responsive design (media queries) ---------- */
+@media (max-width: 900px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .nav-links { gap: 14px; }
+  .nav-links a { font-size: 0.8rem; }
+}
+@media (max-width: 680px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .nav-links li:not(:last-child) { display: none; }   /* keep only Contact button */
+  #home { padding: 80px 0 50px; }
+  #home h1 { font-size: 2.4rem; }
+  section { padding: 56px 0; }
+}
